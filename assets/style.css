@@ -4,17 +4,31 @@
               wjrz (Typekit) → Nunito Sans (Google)
    ============================================================ */
 
+/* ---- CSS Custom Properties ---- */
+:root {
+  --clr-bg: #FAF8F4;
+  --clr-bg-dark: #0f1a2e;
+  --clr-text: #323030;
+  --clr-text-light: #f0ede8;
+  --clr-accent: #1a4a5e;
+  --clr-gold: #b8963e;
+  --clr-muted: #7a7a72;
+}
+
 /* Reset */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Nunito Sans', sans-serif;
   font-weight: 200;
-  color: #323030;
+  color: var(--clr-text);
   background: #fff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* ---- Custom Selection ---- */
+::selection { background: var(--clr-accent); color: var(--clr-text-light); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 
@@ -98,14 +112,26 @@ a { color: inherit; text-decoration: none; }
   font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
   font-size: 20px;
-  color: #323030;
+  color: var(--clr-text);
   padding-top: 100px;
   padding-bottom: 10px;
   text-align: center;
+  letter-spacing: 3px;
+}
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--clr-gold);
+  margin: 12px auto 0;
 }
 .section-heading.name-heading {
   font-size: 25px;
   padding-top: 87px;
+}
+.section-heading.name-heading::after {
+  width: 50px;
 }
 
 /* ---- Body Text ---- */
@@ -113,7 +139,7 @@ a { color: inherit; text-decoration: none; }
   font-family: 'Nunito Sans', sans-serif;
   font-weight: 200;
   font-size: 15px;
-  color: #323030;
+  color: var(--clr-text);
   line-height: 24px;
   margin-bottom: 16px;
   text-align: center;
@@ -123,16 +149,40 @@ a { color: inherit; text-decoration: none; }
   line-height: 26px;
 }
 
+/* ---- Text Block with Background ---- */
+.text-block {
+  background: var(--clr-bg);
+  padding: 30px 36px;
+  margin: 20px 0;
+  position: relative;
+}
+.text-block::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--clr-gold);
+  margin: 0 auto 20px;
+}
+.text-block .body-text:last-child {
+  margin-bottom: 0;
+}
+
 /* ---- Image Modules ---- */
 .image-module {
   margin: 0 auto;
   position: relative;
+  overflow: hidden;
 }
 .image-module img {
   width: 100%;
   height: auto;
   background: rgba(0,0,0,0.03);
   cursor: pointer;
+  transition: transform 0.6s ease;
+}
+.image-module:hover img {
+  transform: scale(1.02);
 }
 .w-50 { width: 50%; margin: 0 auto; }
 .w-55 { width: 55%; margin: 0 auto; }
@@ -152,9 +202,13 @@ a { color: inherit; text-decoration: none; }
   font-family: 'Nunito Sans', sans-serif;
   font-weight: 200;
   font-size: 14px;
-  color: #323030;
+  color: var(--clr-muted);
   margin-top: 10px;
   text-align: center;
+  transition: color 0.3s ease;
+}
+.caption:hover {
+  color: var(--clr-text);
 }
 .caption .title { line-height: 28px; }
 .caption .dimensions { line-height: 24px; }
@@ -182,14 +236,29 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- Poem / Special Text ---- */
 .poem {
-  font-family: 'Nunito Sans', sans-serif;
-  font-weight: 200;
-  font-size: 11pt;
-  color: #323030;
-  line-height: 115%;
-  padding: 60px 0 20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--clr-text-light);
+  line-height: 180%;
+  padding: 50px 40px;
+  margin: 60px 0 20px;
   text-align: center;
+  background: var(--clr-bg-dark);
+  position: relative;
 }
+.poem::before,
+.poem::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--clr-gold);
+  margin: 0 auto;
+}
+.poem::before { margin-bottom: 24px; }
+.poem::after { margin-top: 24px; }
 
 /* ---- Sub-section Headers ---- */
 .subsection-heading {
@@ -216,20 +285,24 @@ a { color: inherit; text-decoration: none; }
 .contact-photo img {
   width: 100%;
   height: auto;
+  box-shadow: 8px 8px 0 var(--clr-bg-dark);
 }
 .contact-info {
   flex: 1;
   text-align: center;
   line-height: 30px;
-  color: #323030;
+  color: var(--clr-text);
 }
 
 /* ---- Footer ---- */
 .site-footer {
   text-align: center;
   padding: 60px 20px 30px;
+  margin-top: 100px;
   font-size: 15px;
-  color: #999;
+  color: var(--clr-muted);
+  background: var(--clr-bg);
+  border-top: 1px solid rgba(184, 150, 62, 0.2);
 }
 .back-to-top {
   display: inline-flex;
@@ -248,21 +321,29 @@ a { color: inherit; text-decoration: none; }
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,0.94);
+  background: rgba(10, 15, 25, 0.92);
   z-index: 1000;
   cursor: zoom-out;
   overflow: auto;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 .lightbox-overlay.active {
   display: flex;
+  opacity: 1;
 }
 .lightbox-overlay img {
   max-width: 95vw;
   max-height: 95vh;
   object-fit: contain;
   cursor: zoom-out;
+  transform: scale(0.95);
+  transition: transform 0.4s ease;
+}
+.lightbox-overlay.active img {
+  transform: scale(1);
 }
 .lightbox-close {
   position: fixed;
@@ -297,11 +378,31 @@ a { color: inherit; text-decoration: none; }
   height: 8px;
   border-radius: 50%;
   background: #ccc;
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.3s;
+  position: relative;
 }
-.side-nav a:hover,
+.side-nav a:hover {
+  background: var(--clr-gold);
+  transform: scale(1.4);
+}
 .side-nav a.active {
-  background: #323030;
+  background: var(--clr-text);
+}
+.side-nav a[title]:hover::before {
+  content: attr(title);
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--clr-bg-dark);
+  color: var(--clr-text-light);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* ---- Responsive ---- */
@@ -326,6 +427,8 @@ a { color: inherit; text-decoration: none; }
   .body-text { font-size: 13px; line-height: 20px; }
   .body-text-lg { font-size: 14px; line-height: 22px; }
   .caption { font-size: 13px; }
+  .text-block { padding: 20px 18px; margin: 16px 0; }
+  .poem { padding: 30px 20px; margin: 40px 0 16px; }
   .w-50, .w-55, .w-70, .w-80 { width: 100%; }
   .tree-row { flex-direction: column; gap: 0; }
   .tree-child { width: 100%; }
@@ -337,12 +440,41 @@ a { color: inherit; text-decoration: none; }
   .caption + .image-module,
   .caption + .tree-row { margin-top: 40px; }
   .contact-photo { max-width: 80%; }
+  .contact-photo img { box-shadow: 5px 5px 0 var(--clr-bg-dark); }
+}
+
+/* ---- Scroll Fade-In Animation ---- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+              transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children in tree-rows */
+.tree-row.fade-in.visible .tree-child {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tree-row .tree-child {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+              transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.tree-row.visible .tree-child {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* ---- Lazy Load ---- */
 img[loading="lazy"] {
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.6s ease;
 }
 img[loading="lazy"].loaded,
 img.loaded {
